@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="about-hero">
+    <div class="container fade-in">
+        <h1 class="syncopate neon-text">The Technology</h1>
+        <p class="tesla-text">PARK-X is more than a docking system. It's a neural infrastructure for the autonomous era.</p>
+        
+        <div class="tech-stack-grid">
+            <div class="tech-card glass">
+                <h3>Neural Core</h3>
+                <p>AI-driven spatial management for 99.9% docking efficiency.</p>
+            </div>
+            <div class="tech-card glass">
+                <h3>Antigravity Sync</h3>
+                <p>Magnetic stabilization protocols for ultra-secure asset protection.</p>
+            </div>
+            <div class="tech-card glass">
+                <h3>Clean Energy</h3>
+                <p>100% powered by decentralized fusion nodes.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.about-hero { padding: 15rem 0; text-align: center; }
+.tech-stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 8rem; }
+.tech-card { padding: 4rem 2rem; }
+.tech-card h3 { margin-bottom: 1rem; color: var(--neon-blue); }
+</style>
+{% endblock %}

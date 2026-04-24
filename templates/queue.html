@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="queue-section">
+    <div class="queue-container glass fade-in">
+        <h2 class="syncopate neon-text">Waiting Stream</h2>
+        <p class="subtitle">System capacity reached. Your position in the neural queue.</p>
+
+        {% if queue %}
+            <div class="queue-status glass">
+                <div class="q-position">
+                    <span class="label">Position</span>
+                    <h1 class="neon-text">{{ position }}</h1>
+                </div>
+                <div class="q-visual">
+                    <div class="stream-line">
+                        <div class="stream-dot active"></div>
+                        <div class="stream-dot"></div>
+                        <div class="stream-dot"></div>
+                    </div>
+                </div>
+                <p class="q-msg">Expected Wait: <span class="neon-text">4.2 Minutes</span></p>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="btn glass w-100">Back to Terminal</a>
+        {% else %}
+            <div class="glass empty-queue">
+                <i class="fas fa-users"></i>
+                <p>No active waiting stream detected.</p>
+                <form action="{{ url_for('queue') }}" method="POST">
+                    <button type="submit" class="btn neon-glow">Join Waiting Stream</button>
+                </form>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+.queue-section { height: 100vh; display: flex; align-items: center; justify-content: center; padding-top: 80px; }
+.queue-container { padding: 4rem; width: 100%; max-width: 600px; text-align: center; }
+.queue-status { padding: 4rem; margin-bottom: 3rem; display: flex; flex-direction: column; gap: 3rem; }
+
+.q-position .label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; }
+.q-position h1 { font-size: 5rem; line-height: 1; }
+
+.stream-line { display: flex; justify-content: center; gap: 20px; }
+.stream-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--glass-border); }
+.stream-dot.active { background: var(--neon-blue); box-shadow: 0 0 15px var(--neon-blue); animation: blink 1s infinite; }
+@keyframes blink { 0% { opacity: 0.3; } 50% { opacity: 1; } 100% { opacity: 0.3; } }
+
+.empty-queue { padding: 5rem; display: flex; flex-direction: column; gap: 2rem; align-items: center; }
+.empty-queue i { font-size: 3rem; color: var(--text-dim); }
+</style>
+{% endblock %}

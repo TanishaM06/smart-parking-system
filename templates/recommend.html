@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="recommend-section">
+    <div class="recommend-container glass fade-in">
+        <h2 class="syncopate neon-text">Neural Selection</h2>
+        <p class="subtitle">AI-driven optimal node recommendation.</p>
+
+        {% if slot %}
+            <div class="recommendation-card glass float">
+                <div class="rec-header">
+                    <span class="rec-tag neon-glow">98% MATCH</span>
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="rec-body">
+                    <label>OPTIMAL NODE</label>
+                    <h1 class="neon-text">{{ slot.slot_number }}</h1>
+                    <p>Level {{ slot.floor }} | Proximity: Ultra Low</p>
+                </div>
+                <div class="rec-footer">
+                    <a href="{{ url_for('book', slot_id=slot.id) }}" class="btn neon-glow w-100">Initialize Docking</a>
+                </div>
+            </div>
+            <a href="{{ url_for('slots') }}" class="btn glass w-100 mt-2">Manual Selection</a>
+        {% else %}
+            <div class="glass empty-rec">
+                <i class="fas fa-microchip"></i>
+                <p>Neural processors finding no available nodes.</p>
+                <a href="{{ url_for('queue') }}" class="btn neon-glow">Join Waiting Stream</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+.recommend-section { height: 100vh; display: flex; align-items: center; justify-content: center; padding-top: 80px; }
+.recommend-container { padding: 4rem; width: 100%; max-width: 600px; text-align: center; }
+.recommendation-card { padding: 4rem; margin-bottom: 2rem; text-align: left; border-color: var(--neon-blue); }
+
+.rec-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
+.rec-tag { font-size: 0.6rem; font-weight: 800; padding: 4px 12px; border-radius: 5px; color: black; }
+.rec-header i { font-size: 2rem; color: var(--neon-blue); }
+
+.rec-body label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; }
+.rec-body h1 { font-size: 4rem; margin-bottom: 1rem; }
+.rec-body p { font-size: 0.9rem; color: var(--text-dim); margin-bottom: 3rem; }
+
+.empty-rec { padding: 5rem; display: flex; flex-direction: column; gap: 2rem; align-items: center; }
+.empty-rec i { font-size: 3rem; color: var(--text-dim); }
+.mt-2 { margin-top: 1rem; }
+</style>
+{% endblock %}

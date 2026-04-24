@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <aside class="sidebar glass">
+        <!-- Sidebar content same as dashboard -->
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-columns"></i> Terminal</a>
+            <a href="{{ url_for('slots') }}" class="active"><i class="fas fa-parking"></i> Docking Nodes</a>
+            <a href="{{ url_for('vehicle') }}"><i class="fas fa-car"></i> Fleet</a>
+            <a href="{{ url_for('history') }}"><i class="fas fa-history"></i> Archives</a>
+            <a href="{{ url_for('recommend') }}"><i class="fas fa-brain"></i> Neural Rec</a>
+            <a href="{{ url_for('notifications') }}"><i class="fas fa-bell"></i> Alerts</a>
+        </nav>
+    </aside>
+
+    <div class="main-panel">
+        <header class="panel-header fade-in">
+            <h1 class="syncopate">Docking <span class="neon-text">Nodes</span></h1>
+            <div class="legend">
+                <span class="l-item"><i class="fas fa-circle available"></i> Available</span>
+                <span class="l-item"><i class="fas fa-circle occupied"></i> Occupied</span>
+                <span class="l-item"><i class="fas fa-circle reserved"></i> Reserved</span>
+            </div>
+        </header>
+
+        <div class="slots-container fade-in">
+            {% for floor in slots|groupby('floor') %}
+                <div class="floor-section">
+                    <h2 class="floor-title">LEVEL {{ floor.grouper }}</h2>
+                    <div class="slots-grid">
+                        {% for slot in floor.list %}
+                            <div class="slot-node glass {{ slot.status }} tilt">
+                                <span class="slot-num">{{ slot.slot_number }}</span>
+                                <i class="fas fa-parking"></i>
+                                {% if slot.status == 'available' %}
+                                    <a href="{{ url_for('book', slot_id=slot.id) }}" class="btn-sm neon-glow">DOCK</a>
+                                {% else %}
+                                    <span class="status-label">{{ slot.status }}</span>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+.floor-section { margin-bottom: 4rem; }
+.floor-title { font-size: 0.8rem; color: var(--text-dim); letter-spacing: 3px; margin-bottom: 2rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
+.slots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+.slot-node { padding: 2rem; text-align: center; display: flex; flex-direction: column; gap: 15px; transition: 0.3s; position: relative; }
+.slot-node i { font-size: 2rem; }
+.slot-num { font-size: 0.7rem; font-weight: 800; position: absolute; top: 15px; left: 15px; color: var(--text-dim); }
+
+.available i { color: #00ff88; }
+.occupied i { color: #ff4444; }
+.reserved i { color: #ffcc00; }
+
+.btn-sm { padding: 0.5rem 1rem; font-size: 0.7rem; font-weight: 800; text-decoration: none; border-radius: 50px; }
+.status-label { font-size: 0.6rem; text-transform: uppercase; font-weight: 800; opacity: 0.5; }
+
+.legend { display: flex; gap: 2rem; }
+.l-item { font-size: 0.8rem; color: var(--text-dim); display: flex; align-items: center; gap: 8px; }
+.l-item .available { color: #00ff88; }
+.l-item .occupied { color: #ff4444; }
+.l-item .reserved { color: #ffcc00; }
+</style>
+{% endblock %}

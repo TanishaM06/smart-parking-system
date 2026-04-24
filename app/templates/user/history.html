@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-10">
+    <h1 class="text-4xl font-bold mb-2">Operation <span class="text-cyan-400">History</span></h1>
+    <p class="text-gray-500">Archived logs of your parking sessions</p>
+</div>
+
+<div class="glass p-8 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="text-gray-500 text-sm border-b border-white/10">
+                    <th class="pb-6">Date</th>
+                    <th class="pb-6">Node</th>
+                    <th class="pb-6">Vehicle</th>
+                    <th class="pb-6">Duration</th>
+                    <th class="pb-6">Amount</th>
+                    <th class="pb-6">Status</th>
+                    <th class="pb-6">Action</th>
+                </tr>
+            </thead>
+            <tbody class="text-sm">
+                {% for b in bookings %}
+                <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                    <td class="py-6">{{ b.entry_time.strftime('%b %d, %Y') }}</td>
+                    <td class="py-6 font-bold">{{ b.slot.location }}</td>
+                    <td class="py-6">{{ b.vehicle.vehicle_number }}</td>
+                    <td class="py-6">
+                        {% if b.exit_time %}
+                            {{ ((b.exit_time - b.entry_time).total_seconds() / 3600)|round(1) }}h
+                        {% else %}
+                            Active
+                        {% endif %}
+                    </td>
+                    <td class="py-6 font-mono text-cyan-400">${{ "%.2f"|format(b.payment.amount) if b.payment else "0.00" }}</td>
+                    <td class="py-6">
+                        {% if b.status == 'active' %}
+                            <span class="px-2 py-1 bg-green-500/20 text-green-400 rounded-full text-[10px] font-bold">ACTIVE</span>
+                        {% elif b.status == 'completed' %}
+                            <span class="px-2 py-1 bg-white/10 text-gray-400 rounded-full text-[10px] font-bold">ARCHIVED</span>
+                        {% else %}
+                            <span class="px-2 py-1 bg-red-500/20 text-red-400 rounded-full text-[10px] font-bold">CANCELLED</span>
+                        {% endif %}
+                    </td>
+                    <td class="py-6">
+                        {% if b.payment %}
+                            <a href="{{ url_for('payment.invoice', payment_id=b.payment.id) }}" class="text-cyan-400 hover:underline">Invoice</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="glass p-10 antigravity">
+        <h2 class="text-3xl font-bold mb-8 text-center neon-text">Register Vehicle</h2>
+        <form method="POST">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-gray-400 text-sm mb-2">Vehicle Number</label>
+                    <input type="text" name="vehicle_number" placeholder="XYZ-007" required class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-500 transition">
+                </div>
+                <div>
+                    <label class="block text-gray-400 text-sm mb-2">Type</label>
+                    <select name="type" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-500 transition appearance-none">
+                        <option value="Car" class="bg-black">Car</option>
+                        <option value="Bike" class="bg-black">Bike</option>
+                        <option value="Truck" class="bg-black">Truck</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div>
+                    <label class="block text-gray-400 text-sm mb-2">Model</label>
+                    <input type="text" name="model" placeholder="Model S / Cyber" required class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-500 transition">
+                </div>
+                <div>
+                    <label class="block text-gray-400 text-sm mb-2">Fuel/Power Type</label>
+                    <select name="fuel_type" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-500 transition appearance-none">
+                        <option value="Electric" class="bg-black">Electric (Tesla UI)</option>
+                        <option value="Hydrogen" class="bg-black">Hydrogen</option>
+                        <option value="Plasma" class="bg-black">Plasma Drive</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="w-full neon-btn py-4 rounded-lg font-bold uppercase tracking-widest">Add to Fleet</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <aside class="sidebar glass">
+        <!-- Sidebar content -->
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-columns"></i> Terminal</a>
+            <a href="{{ url_for('slots') }}"><i class="fas fa-parking"></i> Docking Nodes</a>
+            <a href="{{ url_for('vehicle') }}"><i class="fas fa-car"></i> Fleet</a>
+            <a href="{{ url_for('history') }}"><i class="fas fa-history"></i> Archives</a>
+            <a href="{{ url_for('recommend') }}"><i class="fas fa-brain"></i> Neural Rec</a>
+            <a href="{{ url_for('notifications') }}" class="active"><i class="fas fa-bell"></i> Alerts</a>
+        </nav>
+    </aside>
+
+    <div class="main-panel">
+        <header class="panel-header fade-in">
+            <h1 class="syncopate">Neural <span class="neon-text">Alerts</span></h1>
+        </header>
+
+        <div class="notifications-container fade-in">
+            {% for n in notifications %}
+                <div class="notif-card glass {% if not n.is_read %}unread{% endif %}">
+                    <div class="notif-icon">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <div class="notif-body">
+                        <p>{{ n.message }}</p>
+                        <span class="notif-time">{{ n.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</span>
+                    </div>
+                    {% if not n.is_read %}
+                        <span class="unread-dot"></span>
+                    {% endif %}
+                </div>
+            {% else %}
+                <div class="glass empty-notif">
+                    <i class="fas fa-bell-slash"></i>
+                    <p>Neural link is clear of alerts.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+.notifications-container { display: flex; flex-direction: column; gap: 15px; max-width: 800px; }
+.notif-card { padding: 2rem; display: flex; align-items: center; gap: 2rem; position: relative; transition: 0.3s; }
+.notif-card.unread { border-color: var(--neon-blue); background: rgba(0, 242, 255, 0.02); }
+.notif-icon { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--text-dim); }
+.notif-card.unread .notif-icon { color: var(--neon-blue); }
+
+.notif-body p { font-size: 0.95rem; margin-bottom: 5px; }
+.notif-time { font-size: 0.7rem; color: var(--text-dim); font-weight: 600; }
+
+.unread-dot { width: 8px; height: 8px; background: var(--neon-blue); border-radius: 50%; position: absolute; top: 20px; right: 20px; box-shadow: 0 0 10px var(--neon-blue); }
+
+.empty-notif { padding: 5rem; text-align: center; display: flex; flex-direction: column; gap: 2rem; align-items: center; }
+.empty-notif i { font-size: 3rem; color: var(--text-dim); }
+</style>
+{% endblock %}

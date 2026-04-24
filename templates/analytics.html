@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <aside class="sidebar glass">
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin') }}"><i class="fas fa-user-shield"></i> Control Center</a>
+            <a href="{{ url_for('analytics') }}" class="active"><i class="fas fa-chart-line"></i> Analytics</a>
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-arrow-left"></i> Exit Admin</a>
+        </nav>
+    </aside>
+
+    <div class="main-panel">
+        <header class="panel-header fade-in">
+            <h1 class="syncopate">Data <span class="neon-text">Visualization</span></h1>
+        </header>
+
+        <div class="analytics-grid fade-in">
+            <div class="chart-card glass">
+                <h3>Revenue Stream</h3>
+                <canvas id="revenueChart"></canvas>
+            </div>
+            <div class="chart-card glass">
+                <h3>Node Utilization</h3>
+                <canvas id="occupancyChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const revCtx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(revCtx, {
+        type: 'line',
+        data: {
+            labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+            datasets: [{
+                label: 'Credits Received',
+                data: [120, 190, 300, 500, 200, 400],
+                borderColor: '#00f2ff',
+                backgroundColor: 'rgba(0, 242, 255, 0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { labels: { color: '#fff' } } },
+            scales: {
+                y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#a0a0a0' } },
+                x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#a0a0a0' } }
+            }
+        }
+    });
+
+    const occCtx = document.getElementById('occupancyChart').getContext('2d');
+    new Chart(occCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Available', 'Occupied', 'Reserved'],
+            datasets: [{
+                data: [65, 25, 10],
+                backgroundColor: ['#00ff88', '#ff4444', '#ffcc00'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom', labels: { color: '#fff' } } }
+        }
+    });
+});
+</script>
+
+<style>
+.analytics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+.chart-card { padding: 3rem; }
+.chart-card h3 { margin-bottom: 2rem; font-size: 1rem; color: var(--text-dim); text-transform: uppercase; }
+</style>
+{% endblock %}

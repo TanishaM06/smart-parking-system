@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="contact-section">
+    <div class="contact-container glass fade-in">
+        <h2 class="syncopate neon-text">Neural Support</h2>
+        <p class="subtitle">Direct link to system architects.</p>
+        
+        <form class="auth-form">
+            <div class="input-group">
+                <input type="text" placeholder="Operative Name">
+            </div>
+            <div class="input-group">
+                <input type="email" placeholder="Signal Frequency (Email)">
+            </div>
+            <div class="input-group">
+                <textarea placeholder="Transmission Data" style="background:none; border:none; color:white; width:100%; padding:1rem 0; outline:none; height:150px;"></textarea>
+            </div>
+            <button type="button" class="btn neon-glow w-100" onclick="alert('Signal transmitted.')">Send Transmission</button>
+        </form>
+    </div>
+</section>
+
+<style>
+.contact-section { height: 100vh; display: flex; align-items: center; justify-content: center; padding-top: 80px; }
+.contact-container { padding: 4rem; width: 100%; max-width: 600px; text-align: center; }
+.subtitle { color: var(--text-dim); margin-bottom: 3rem; }
+</style>
+{% endblock %}

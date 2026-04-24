@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <aside class="sidebar glass">
+        <!-- Sidebar content -->
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-columns"></i> Terminal</a>
+            <a href="{{ url_for('slots') }}"><i class="fas fa-parking"></i> Docking Nodes</a>
+            <a href="{{ url_for('vehicle') }}"><i class="fas fa-car"></i> Fleet</a>
+            <a href="{{ url_for('history') }}"><i class="fas fa-history"></i> Archives</a>
+            <a href="{{ url_for('recommend') }}"><i class="fas fa-brain"></i> Neural Rec</a>
+            <a href="{{ url_for('notifications') }}"><i class="fas fa-bell"></i> Alerts</a>
+        </nav>
+    </aside>
+
+    <div class="main-panel">
+        <header class="panel-header fade-in">
+            <h1 class="syncopate">Fleet <span class="neon-text">Biometrics</span></h1>
+        </header>
+
+        <div class="health-grid fade-in">
+            {% for item in health_data %}
+                <div class="health-card glass">
+                    <div class="h-header">
+                        <h3>{{ item.vehicle.model }}</h3>
+                        <span class="v-num neon-text">{{ item.vehicle.vehicle_number }}</span>
+                    </div>
+                    
+                    <div class="h-metrics">
+                        <div class="metric-item">
+                            <label><i class="fas fa-bolt"></i> Energy Core</label>
+                            <div class="progress-bar glass">
+                                <div class="fill neon-glow" style="width: {{ item.battery }}%"></div>
+                            </div>
+                            <span>{{ item.battery }}%</span>
+                        </div>
+                        
+                        <div class="metric-item">
+                            <label><i class="fas fa-circle-notch"></i> Tyre Pressure</label>
+                            <div class="metric-val">
+                                <span class="neon-text">{{ item.tyre }}</span> <small>PSI</small>
+                            </div>
+                        </div>
+
+                        <div class="metric-item">
+                            <label><i class="fas fa-gas-pump"></i> Fuel Sync</label>
+                            <div class="progress-bar glass">
+                                <div class="fill purple-glow" style="width: {{ item.fuel }}%"></div>
+                            </div>
+                            <span>{{ item.fuel }}%</span>
+                        </div>
+                    </div>
+
+                    <div class="h-status">
+                        <span class="status-indicator online"></span>
+                        <span>BIOMETRICS NOMINAL</span>
+                    </div>
+                </div>
+            {% else %}
+                <div class="glass empty-fleet-card">
+                    <p>No telemetry data available.</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<style>
+.health-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; }
+.health-card { padding: 3rem; position: relative; }
+.h-header { margin-bottom: 3rem; text-align: left; }
+.v-num { font-size: 0.8rem; font-weight: 800; }
+
+.h-metrics { display: flex; flex-direction: column; gap: 2rem; }
+.metric-item { display: flex; flex-direction: column; gap: 10px; }
+.metric-item label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+.metric-item i { font-size: 1rem; }
+
+.progress-bar { height: 8px; border-radius: 50px; overflow: hidden; }
+.fill { height: 100%; border-radius: 50px; }
+.purple-glow { background: var(--neon-purple); box-shadow: 0 0 15px var(--neon-purple); }
+
+.metric-val { font-size: 2rem; font-weight: 800; }
+.metric-val small { font-size: 0.8rem; color: var(--text-dim); }
+
+.h-status { margin-top: 3rem; display: flex; align-items: center; gap: 10px; font-size: 0.7rem; font-weight: 800; color: #00ff88; letter-spacing: 2px; }
+.status-indicator { width: 8px; height: 8px; border-radius: 50%; }
+.status-indicator.online { background: #00ff88; box-shadow: 0 0 10px #00ff88; animation: pulse 2s infinite; }
+</style>
+{% endblock %}

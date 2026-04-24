@@ -1,0 +1,31 @@
+/* Premium Dashboard Styling */
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+.sidebar {
+    width: 300px;
+    margin: 20px;
+    padding: 2rem;
+    height: calc(100vh - 120px);
+    position: sticky;
+    top: 100px;
+}
+
+.main-panel {
+    flex: 1;
+    padding: 40px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 2.5rem;
+    border-radius: 20px;
+}

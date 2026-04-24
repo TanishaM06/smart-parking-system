@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+instance/
+.env
+server_final.log
+server_start.log
+output.log
+*.db

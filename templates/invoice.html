@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="invoice-section">
+    <div class="invoice-container glass fade-in" id="printable-invoice">
+        <div class="invoice-header">
+            <h1 class="syncopate"><span class="neon-text">MISSION</span> COMPLETE</h1>
+            <p class="invoice-id">LOG ID: {{ payment.transaction_id }}</p>
+        </div>
+
+        <div class="invoice-body">
+            <div class="invoice-grid">
+                <div class="i-group">
+                    <label>Operative</label>
+                    <span>{{ session.user_name }}</span>
+                </div>
+                <div class="i-group">
+                    <label>Docking Node</label>
+                    <span>{{ booking.slot.slot_number }}</span>
+                </div>
+                <div class="i-group">
+                    <label>Duration</label>
+                    <span>{{ ((booking.exit_time - booking.booking_time).total_seconds() / 3600)|round(2) }} hrs</span>
+                </div>
+                <div class="i-group">
+                    <label>Payment Method</label>
+                    <span class="text-upper">{{ payment.payment_method }}</span>
+                </div>
+            </div>
+
+            <div class="invoice-total glass">
+                <div class="total-row">
+                    <label>Docking Fee</label>
+                    <span>${{ payment.amount }}</span>
+                </div>
+                <div class="total-row final neon-text">
+                    <label>Total Credits</label>
+                    <span>${{ payment.amount }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="invoice-footer">
+            <button onclick="window.print()" class="btn glass no-print">Download Log</button>
+            <a href="{{ url_for('dashboard') }}" class="btn neon-glow no-print">Return to Terminal</a>
+        </div>
+    </div>
+</section>
+
+<style>
+.invoice-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 120px 20px 50px; }
+.invoice-container { padding: 5rem; width: 100%; max-width: 800px; text-align: center; }
+.invoice-header { margin-bottom: 4rem; }
+.invoice-id { font-size: 0.7rem; color: var(--text-dim); margin-top: 10px; }
+
+.invoice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; text-align: left; margin-bottom: 4rem; }
+.i-group label { display: block; font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; margin-bottom: 5px; }
+.i-group span { font-size: 1.1rem; font-weight: 700; }
+
+.invoice-total { padding: 2rem; }
+.total-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem; }
+.total-row.final { margin-top: 1rem; border-top: 1px solid var(--glass-border); padding-top: 1rem; font-size: 1.8rem; font-weight: 800; }
+
+.invoice-footer { display: flex; gap: 1.5rem; justify-content: center; margin-top: 4rem; }
+.text-upper { text-transform: uppercase; }
+
+@media print {
+    .no-print { display: none; }
+    body { background: white; color: black; }
+    .glass { border: 1px solid #ddd; background: none; backdrop-filter: none; }
+    .neon-text { color: black; text-shadow: none; }
+}
+</style>
+{% endblock %}

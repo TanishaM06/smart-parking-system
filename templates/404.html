@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="error-section">
+    <div class="error-container fade-in">
+        <h1 class="syncopate neon-text" style="font-size: 8rem;">404</h1>
+        <h2 class="syncopate">Node Not Found</h2>
+        <p class="tesla-text">The signal you're looking for has been lost in the void.</p>
+        <a href="{{ url_for('index') }}" class="btn neon-glow">Re-establish Connection</a>
+    </div>
+</section>
+
+<style>
+.error-section { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.error-container h2 { margin-bottom: 2rem; }
+.error-container p { margin-bottom: 3rem; margin-left: auto; margin-right: auto; }
+</style>
+{% endblock %}

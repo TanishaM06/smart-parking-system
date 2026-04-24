@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="find-section">
+    <div class="find-container glass fade-in">
+        <h2 class="syncopate neon-text">Asset Locator</h2>
+        <p class="subtitle">Locating your fleet asset in the PARK-X grid.</p>
+
+        {% if booking %}
+            <div class="locator-display glass">
+                <div class="map-visual">
+                    <div class="grid-floor">LEVEL {{ booking.slot.floor }}</div>
+                    <div class="grid-node neon-glow">{{ booking.slot.slot_number }}</div>
+                    <div class="grid-car float"><i class="fas fa-car-side"></i></div>
+                </div>
+                <div class="location-details">
+                    <div class="l-group">
+                        <label>Docking Node</label>
+                        <span class="neon-text">{{ booking.slot.slot_number }}</span>
+                    </div>
+                    <div class="l-group">
+                        <label>Floor Level</label>
+                        <span>LEVEL {{ booking.slot.floor }}</span>
+                    </div>
+                    <div class="l-group">
+                        <label>Asset ID</label>
+                        <span>{{ booking.vehicle.vehicle_number }}</span>
+                    </div>
+                </div>
+            </div>
+            <a href="{{ url_for('dashboard') }}" class="btn glass w-100">Back to Terminal</a>
+        {% else %}
+            <div class="glass empty-find">
+                <i class="fas fa-satellite-dish"></i>
+                <p>No active signals detected. Asset is not docked.</p>
+                <a href="{{ url_for('slots') }}" class="btn neon-glow">Find Docking Node</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+<style>
+.find-section { height: 100vh; display: flex; align-items: center; justify-content: center; padding-top: 80px; }
+.find-container { padding: 4rem; width: 100%; max-width: 700px; text-align: center; }
+.locator-display { padding: 3rem; margin-bottom: 3rem; display: flex; flex-direction: column; gap: 3rem; }
+
+.map-visual { height: 200px; position: relative; background: rgba(0,0,0,0.3); border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border); }
+.grid-floor { position: absolute; top: 20px; left: 20px; font-size: 0.7rem; font-weight: 800; color: var(--text-dim); }
+.grid-node { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 1.5rem 3rem; font-size: 2rem; font-weight: 800; border-radius: 15px; }
+.grid-car { position: absolute; bottom: 20px; right: 20px; font-size: 1.5rem; color: var(--neon-blue); }
+
+.location-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; }
+.l-group label { display: block; font-size: 0.6rem; color: var(--text-dim); text-transform: uppercase; margin-bottom: 5px; }
+.l-group span { font-size: 1rem; font-weight: 700; }
+
+.empty-find { padding: 4rem; display: flex; flex-direction: column; gap: 2rem; align-items: center; }
+.empty-find i { font-size: 3rem; color: var(--text-dim); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { opacity: 0.3; } 50% { opacity: 1; } 100% { opacity: 0.3; } }
+</style>
+{% endblock %}

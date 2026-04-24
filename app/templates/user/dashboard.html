@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <!-- Sidebar/Stats -->
+    <div class="md:col-span-1 space-y-6">
+        <div class="glass p-6 text-center">
+            <div class="w-24 h-24 bg-gradient-to-br from-cyan-400 to-purple-600 rounded-full mx-auto mb-4 p-1">
+                <div class="w-full h-full bg-black rounded-full flex items-center justify-center">
+                    <i class="fas fa-user-astronaut text-3xl"></i>
+                </div>
+            </div>
+            <h3 class="text-xl font-bold">{{ current_user.name }}</h3>
+            <p class="text-gray-500 text-sm">Operative ID: #{{ current_user.id }}</p>
+        </div>
+
+        <div class="glass p-6">
+            <h4 class="text-sm font-bold text-gray-500 uppercase mb-4">Quick Actions</h4>
+            <div class="space-y-3">
+                <a href="{{ url_for('booking.book_slot') }}" class="block w-full text-center py-3 bg-cyan-500/10 border border-cyan-500/50 rounded-lg text-cyan-400 hover:bg-cyan-500 hover:text-black transition font-bold">Book a Slot</a>
+                <a href="{{ url_for('vehicle.add_vehicle') }}" class="block w-full text-center py-3 bg-white/5 border border-white/10 rounded-lg hover:bg-white/10 transition">Add Vehicle</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="md:col-span-3 space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass p-6 border-b-4 border-cyan-500">
+                <p class="text-gray-500 text-xs uppercase font-bold">Active Bookings</p>
+                <h2 class="text-4xl font-bold mt-2">1</h2>
+            </div>
+            <div class="glass p-6 border-b-4 border-purple-500">
+                <p class="text-gray-500 text-xs uppercase font-bold">Total History</p>
+                <h2 class="text-4xl font-bold mt-2">12</h2>
+            </div>
+            <div class="glass p-6 border-b-4 border-cyan-300">
+                <p class="text-gray-500 text-xs uppercase font-bold">Credits</p>
+                <h2 class="text-4xl font-bold mt-2">$420.00</h2>
+            </div>
+        </div>
+
+        <!-- Recent Activity Table -->
+        <div class="glass p-8 overflow-hidden">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold">Recent Operations</h3>
+                <a href="{{ url_for('user.history') }}" class="text-cyan-400 text-sm hover:underline">View All</a>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="text-gray-500 text-sm border-b border-white/10">
+                            <th class="pb-4">Slot</th>
+                            <th class="pb-4">Vehicle</th>
+                            <th class="pb-4">Status</th>
+                            <th class="pb-4">Time</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                            <td class="py-4">Level 1 - A12</td>
+                            <td class="py-4">TSLA-X9</td>
+                            <td class="py-4"><span class="px-2 py-1 bg-green-500/20 text-green-400 rounded-full text-xs">ACTIVE</span></td>
+                            <td class="py-4">2h 14m</td>
+                        </tr>
+                        <tr class="border-b border-white/5 hover:bg-white/5 transition">
+                            <td class="py-4">Level 2 - B04</td>
+                            <td class="py-4">CYBER-TRK</td>
+                            <td class="py-4"><span class="px-2 py-1 bg-white/10 text-gray-400 rounded-full text-xs">PAST</span></td>
+                            <td class="py-4">Apr 22, 2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

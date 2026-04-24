@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="payment-section">
+    <div class="payment-container glass fade-in">
+        <h2 class="syncopate neon-text">Terminal Finalization</h2>
+        <p class="subtitle">Authorization required for mission completion.</p>
+
+        <div class="payment-summary glass">
+            <div class="summary-row">
+                <span>Node</span>
+                <span>{{ booking.slot.slot_number }}</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total Due</span>
+                <span class="neon-text">${{ amount }}</span>
+            </div>
+        </div>
+
+        <form action="{{ url_for('process_payment') }}" method="POST" class="payment-form">
+            <input type="hidden" name="booking_id" value="{{ booking.id }}">
+            <input type="hidden" name="amount" value="{{ amount }}">
+            
+            <div class="method-selection">
+                <label class="method-card glass">
+                    <input type="radio" name="method" value="card" checked>
+                    <i class="fas fa-credit-card"></i>
+                    <span>Neural Card</span>
+                </label>
+                <label class="method-card glass">
+                    <input type="radio" name="method" value="upi">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>UPI Sync</span>
+                </label>
+                <label class="method-card glass">
+                    <input type="radio" name="method" value="cash">
+                    <i class="fas fa-wallet"></i>
+                    <span>Physical Credits</span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn neon-glow w-100">Finalize & Unlock Node</button>
+        </form>
+    </div>
+</section>
+
+<style>
+.payment-section { height: 100vh; display: flex; align-items: center; justify-content: center; padding-top: 80px; }
+.payment-container { padding: 4rem; width: 100%; max-width: 600px; text-align: center; }
+.payment-summary { padding: 2rem; margin-bottom: 3rem; text-align: left; }
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 1rem; color: var(--text-dim); }
+.summary-row.total { border-top: 1px solid var(--glass-border); padding-top: 1rem; font-weight: 800; color: white; font-size: 1.5rem; }
+
+.method-selection { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 3rem; }
+.method-card { padding: 1.5rem 1rem; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: 0.3s; }
+.method-card i { font-size: 1.5rem; color: var(--text-dim); }
+.method-card span { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; color: var(--text-dim); }
+.method-card input { display: none; }
+
+.method-card:has(input:checked) { border-color: var(--neon-blue); background: rgba(0, 242, 255, 0.05); }
+.method-card:has(input:checked) i, .method-card:has(input:checked) span { color: var(--neon-blue); }
+</style>
+{% endblock %}

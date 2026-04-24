@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1 class="neon-text" style="font-size: 4rem;">SMART PARKING SYSTEM</h1>
+    <p style="font-size: 1.2rem; color: #888; margin-bottom: 2rem;">Next-generation urban mobility solutions.</p>
+    <div class="cta">
+        {% if not session.get('user_id') %}
+            <a href="{{ url_for('register') }}" class="btn btn-primary">INITIALIZE SYSTEM</a>
+        {% else %}
+            <a href="{{ url_for('dashboard') }}" class="btn btn-primary">GOTO DASHBOARD</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

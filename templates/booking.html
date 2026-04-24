@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="booking-section">
+    <div class="booking-container glass fade-in">
+        <h2 class="syncopate neon-text">Confirm Docking</h2>
+        <p class="subtitle">Assign a fleet asset to node {{ slot.slot_number }}.</p>
+        
+        <form action="{{ url_for('confirm_booking') }}" method="POST" class="booking-form">
+            <input type="hidden" name="slot_id" value="{{ slot.id }}">
+            
+            <div class="selection-box">
+                <label>Select Fleet Asset</label>
+                {% if vehicles %}
+                    <select name="vehicle_id" required class="glass">
+                        {% for v in vehicles %}
+                            <option value="{{ v.id }}">{{ v.model }} ({{ v.vehicle_number }})</option>
+                        {% endfor %}
+                    </select>
+                {% else %}
+                    <div class="empty-fleet">
+                        <p>No fleet assets registered.</p>
+                        <a href="{{ url_for('vehicle') }}" class="btn-link">Add Vehicle</a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="docking-details glass">
+                <div class="detail-row">
+                    <span>Node Number</span>
+                    <span class="neon-text">{{ slot.slot_number }}</span>
+                </div>
+                <div class="detail-row">
+                    <span>Level</span>
+                    <span>{{ slot.floor }}</span>
+                </div>
+                <div class="detail-row">
+                    <span>Base Rate</span>
+                    <span>$20.00/hr</span>
+                </div>
+            </div>
+
+            {% if vehicles %}
+                <button type="submit" class="btn neon-glow w-100">Authorize Docking</button>
+            {% endif %}
+            <a href="{{ url_for('slots') }}" class="btn glass w-100">Abort Mission</a>
+        </form>
+    </div>
+</section>
+
+<style>
+.booking-section { height: 100vh; display: flex; align-items: center; justify-content: center; padding-top: 80px; }
+.booking-container { padding: 4rem; width: 100%; max-width: 600px; text-align: center; }
+.subtitle { color: var(--text-dim); margin-bottom: 3rem; }
+.booking-form { display: flex; flex-direction: column; gap: 2rem; }
+
+.selection-box { text-align: left; }
+.selection-box label { display: block; font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
+.selection-box select { width: 100%; padding: 1rem; color: white; border-radius: 12px; outline: none; }
+
+.docking-details { padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.detail-row { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.detail-row span:first-child { color: var(--text-dim); }
+
+.w-100 { width: 100%; }
+.btn-link { color: var(--neon-blue); text-decoration: none; font-size: 0.8rem; font-weight: 800; }
+</style>
+{% endblock %}

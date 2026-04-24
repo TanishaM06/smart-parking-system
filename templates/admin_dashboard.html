@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="admin-header" style="margin-bottom: 3rem;">
+    <h1>SYSTEM <span class="neon-text">ANALYTICS</span></h1>
+    <p style="color: #888;">Real-time node utilization and metrics.</p>
+</div>
+
+<div class="admin-stats">
+    <div class="glass stat-card">
+        <p style="color: #888; text-transform: uppercase; font-size: 0.8rem;">Total Nodes</p>
+        <div class="stat-value">{{ total }}</div>
+    </div>
+    <div class="glass stat-card">
+        <p style="color: #888; text-transform: uppercase; font-size: 0.8rem;">Available</p>
+        <div class="stat-value" style="color: #00ff88;">{{ available }}</div>
+    </div>
+    <div class="glass stat-card">
+        <p style="color: #888; text-transform: uppercase; font-size: 0.8rem;">Occupied</p>
+        <div class="stat-value" style="color: #ff4444;">{{ occupied }}</div>
+    </div>
+</div>
+
+<div class="glass chart-container">
+    <h3 style="text-align: center; margin-bottom: 2rem;">NODE UTILIZATION</h3>
+    <canvas id="parkingChart"></canvas>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        initAdminChart({{ available }}, {{ occupied }});
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="glass p-10 antigravity">
+        <h2 class="text-3xl font-bold mb-8 text-center neon-text">Initialize Booking</h2>
+        <form method="POST">
+            <div class="mb-6">
+                <label class="block text-gray-400 text-sm mb-2">Select Target Node (Slot)</label>
+                <select name="slot_id" required class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-500 transition appearance-none">
+                    {% for slot in slots %}
+                        <option value="{{ slot.id }}" class="bg-black">{{ slot.location }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-8">
+                <label class="block text-gray-400 text-sm mb-2">Select Vehicle</label>
+                <select name="vehicle_id" required class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-cyan-500 transition appearance-none">
+                    {% if vehicles %}
+                        {% for v in vehicles %}
+                            <option value="{{ v.id }}" class="bg-black">{{ v.vehicle_number }} ({{ v.model }})</option>
+                        {% endfor %}
+                    {% else %}
+                        <option value="" disabled class="bg-black">No vehicles registered</option>
+                    {% endif %}
+                </select>
+                {% if not vehicles %}
+                    <a href="{{ url_for('vehicle.add_vehicle') }}" class="text-xs text-cyan-400 mt-2 block hover:underline">Add a vehicle first</a>
+                {% endif %}
+            </div>
+            <button type="submit" class="w-full neon-btn py-4 rounded-lg font-bold uppercase tracking-widest" {% if not vehicles %}disabled{% endif %}>Confirm Synchronization</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

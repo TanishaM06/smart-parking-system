@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center min-h-[70vh] text-center">
+    <div class="antigravity mb-10">
+        <h1 class="text-6xl md:text-8xl font-black mb-4 tracking-tighter">
+            PARKING <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-600">EVOLVED</span>
+        </h1>
+        <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+            Experience the future of urban mobility with our AI-driven, antigravity smart parking ecosystem.
+        </p>
+    </div>
+
+    <div class="flex space-x-4">
+        <a href="{{ url_for('auth.register') }}" class="neon-btn px-8 py-4 rounded-xl text-lg font-bold">Initialize System</a>
+        <a href="#features" class="glass px-8 py-4 rounded-xl text-lg font-bold hover:bg-white/10 transition">Explore Tech</a>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="absolute top-1/4 left-10 w-32 h-32 glass rounded-full blur-2xl opacity-20 antigravity" style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-1/4 right-10 w-48 h-48 glass rounded-full blur-3xl opacity-20 antigravity" style="animation-delay: 2s;"></div>
+</div>
+
+<div id="features" class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-32">
+    <div class="glass p-8 hover:border-cyan-500 transition-all duration-500 group">
+        <i class="fas fa-microchip text-4xl text-cyan-400 mb-6 group-hover:scale-110 transition"></i>
+        <h3 class="text-2xl font-bold mb-4">AI Recommendation</h3>
+        <p class="text-gray-400 text-sm">Our neural network predicts availability and suggests the optimal slot based on your trajectory.</p>
+    </div>
+    <div class="glass p-8 hover:border-purple-500 transition-all duration-500 group">
+        <i class="fas fa-qrcode text-4xl text-purple-400 mb-6 group-hover:scale-110 transition"></i>
+        <h3 class="text-2xl font-bold mb-4">Zero-Touch Entry</h3>
+        <p class="text-gray-400 text-sm">Dynamic QR encryption ensures secure, touchless check-in and check-out in milliseconds.</p>
+    </div>
+    <div class="glass p-8 hover:border-cyan-400 transition-all duration-500 group">
+        <i class="fas fa-car-battery text-4xl text-cyan-300 mb-6 group-hover:scale-110 transition"></i>
+        <h3 class="text-2xl font-bold mb-4">Health Monitoring</h3>
+        <p class="text-gray-400 text-sm">Real-time vehicle diagnostics while you're away. We watch your car's vitals.</p>
+    </div>
+</div>
+{% endblock %}

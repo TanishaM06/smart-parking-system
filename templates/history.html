@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <aside class="sidebar glass">
+        <!-- Sidebar content -->
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}"><i class="fas fa-columns"></i> Terminal</a>
+            <a href="{{ url_for('slots') }}"><i class="fas fa-parking"></i> Docking Nodes</a>
+            <a href="{{ url_for('vehicle') }}"><i class="fas fa-car"></i> Fleet</a>
+            <a href="{{ url_for('history') }}" class="active"><i class="fas fa-history"></i> Archives</a>
+            <a href="{{ url_for('recommend') }}"><i class="fas fa-brain"></i> Neural Rec</a>
+            <a href="{{ url_for('notifications') }}"><i class="fas fa-bell"></i> Alerts</a>
+        </nav>
+    </aside>
+
+    <div class="main-panel">
+        <header class="panel-header fade-in">
+            <h1 class="syncopate">Mission <span class="neon-text">Archives</span></h1>
+        </header>
+
+        <div class="archives-container glass fade-in">
+            <table class="archives-table">
+                <thead>
+                    <tr>
+                        <th>Docking Date</th>
+                        <th>Node</th>
+                        <th>Fleet Asset</th>
+                        <th>Duration</th>
+                        <th>Credits</th>
+                        <th>Status</th>
+                        <th>Log</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for b in bookings %}
+                        <tr>
+                            <td>{{ b.booking_time.strftime('%Y-%m-%d %H:%M') }}</td>
+                            <td class="neon-text">{{ b.slot.slot_number }}</td>
+                            <td>{{ b.vehicle.model }}</td>
+                            <td>
+                                {% if b.exit_time %}
+                                    {{ ((b.exit_time - b.booking_time).total_seconds() / 3600)|round(2) }}h
+                                {% else %}
+                                    In Progress
+                                {% endif %}
+                            </td>
+                            <td>${{ b.total_amount }}</td>
+                            <td><span class="status-badge {{ b.status }}">{{ b.status }}</span></td>
+                            <td>
+                                {% if b.status == 'completed' %}
+                                    <a href="{{ url_for('invoice', booking_id=b.id) }}" class="log-link"><i class="fas fa-file-invoice"></i></a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="7" class="empty-row">No archival data found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+.archives-container { padding: 0; overflow: hidden; }
+.archives-table { width: 100%; border-collapse: collapse; text-align: left; }
+.archives-table th { padding: 1.5rem; font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; border-bottom: 1px solid var(--glass-border); }
+.archives-table td { padding: 1.5rem; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.02); }
+.archives-table tr:hover { background: rgba(255,255,255,0.02); }
+
+.status-badge { font-size: 0.6rem; padding: 4px 10px; border-radius: 50px; font-weight: 800; text-transform: uppercase; }
+.status-badge.active { background: rgba(0, 242, 255, 0.1); color: var(--neon-blue); }
+.status-badge.completed { background: rgba(0, 255, 136, 0.1); color: #00ff88; }
+.status-badge.cancelled { background: rgba(255, 68, 68, 0.1); color: #ff4444; }
+
+.log-link { color: var(--text-dim); transition: 0.3s; }
+.log-link:hover { color: var(--neon-blue); }
+.empty-row { text-align: center; padding: 4rem !important; color: var(--text-dim); }
+</style>
+{% endblock %}

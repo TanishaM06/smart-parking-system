@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-10">
+    <h1 class="text-4xl font-bold mb-2">Command <span class="text-cyan-400">Center</span></h1>
+    <p class="text-gray-500">System-wide analytics and node management</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+    <div class="glass p-6">
+        <p class="text-gray-500 text-xs uppercase font-bold">Total Users</p>
+        <h2 class="text-4xl font-bold mt-2">{{ total_users }}</h2>
+        <div class="w-full bg-white/5 h-1 mt-4 rounded-full overflow-hidden">
+            <div class="bg-cyan-500 h-full w-[60%]"></div>
+        </div>
+    </div>
+    <div class="glass p-6">
+        <p class="text-gray-500 text-xs uppercase font-bold">Slot Occupancy</p>
+        <h2 class="text-4xl font-bold mt-2">{{ (occupied_slots / total_slots * 100)|round|int if total_slots > 0 else 0 }}%</h2>
+        <div class="w-full bg-white/5 h-1 mt-4 rounded-full overflow-hidden">
+            <div class="bg-purple-500 h-full w-[45%]"></div>
+        </div>
+    </div>
+    <div class="glass p-6">
+        <p class="text-gray-500 text-xs uppercase font-bold">Total Revenue</p>
+        <h2 class="text-4xl font-bold mt-2">${{ "%.2f"|format(total_revenue) }}</h2>
+        <div class="w-full bg-white/5 h-1 mt-4 rounded-full overflow-hidden">
+            <div class="bg-green-500 h-full w-[80%]"></div>
+        </div>
+    </div>
+    <div class="glass p-6">
+        <p class="text-gray-500 text-xs uppercase font-bold">System Status</p>
+        <h2 class="text-4xl font-bold mt-2 text-green-400">NOMINAL</h2>
+        <div class="flex space-x-1 mt-4">
+            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <!-- Node Management -->
+    <div class="glass p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-bold">Node Control</h3>
+            <button class="text-xs bg-cyan-500/10 text-cyan-400 px-3 py-1 rounded-full border border-cyan-500/30">+ ADD NODE</button>
+        </div>
+        <div class="space-y-4">
+            <div class="flex justify-between items-center p-4 bg-white/5 rounded-xl">
+                <span>Level 1 - A01</span>
+                <span class="text-green-400 text-xs font-bold uppercase">Available</span>
+            </div>
+            <div class="flex justify-between items-center p-4 bg-white/5 rounded-xl">
+                <span>Level 1 - A02</span>
+                <span class="text-red-400 text-xs font-bold uppercase">Occupied</span>
+            </div>
+            <div class="flex justify-between items-center p-4 bg-white/5 rounded-xl">
+                <span>Level 1 - A03</span>
+                <span class="text-yellow-400 text-xs font-bold uppercase">Reserved</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Logs -->
+    <div class="glass p-8">
+        <h3 class="text-xl font-bold mb-6">Real-time Logs</h3>
+        <div class="space-y-4 font-mono text-xs">
+            <div class="text-gray-500">
+                <span class="text-cyan-400">[00:42:12]</span> USER_AUTH: Operative #42 synchronized successfully.
+            </div>
+            <div class="text-gray-500">
+                <span class="text-purple-400">[00:40:05]</span> SLOT_OCCUPY: Node L1-A12 state changed to OCCUPIED.
+            </div>
+            <div class="text-gray-500">
+                <span class="text-cyan-400">[00:38:22]</span> PYMNT_RECV: Transaction #PX-882 finalized ($12.50).
+            </div>
+            <div class="text-gray-500">
+                <span class="text-yellow-400">[00:35:10]</span> SYS_ALRT: Battery low on vehicle TSLA-99. Notifying user.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

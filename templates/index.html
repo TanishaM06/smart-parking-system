@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content fade-in">
+        <h1 class="syncopate">URBAN <br><span class="neon-text">DOCKING</span></h1>
+        <p class="tesla-text">Experience the fusion of Apple precision and Tesla innovation. Secure your space in the future.</p>
+        <div class="hero-btns">
+            <a href="{{ url_for('register') }}" class="btn neon-glow">Initialize Account</a>
+            <a href="{{ url_for('about') }}" class="btn glass">Explore Tech</a>
+        </div>
+    </div>
+    <div class="hero-visual float">
+        <img src="{{ url_for('static', filename='images/hero-car.png') }}" alt="Futuristic Car" onerror="this.src='https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&q=80&w=1000'; this.style.opacity='0.5'">
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <h2 class="section-title text-center">CORE SYSTEMS</h2>
+        <div class="feature-grid">
+            <div class="feature-card glass tilt">
+                <i class="fas fa-microchip"></i>
+                <h3>AI Recommendation</h3>
+                <p>Neural networks predict optimal docking nodes based on your trajectory.</p>
+            </div>
+            <div class="feature-card glass tilt">
+                <i class="fas fa-qrcode"></i>
+                <h3>Zero-Touch Entry</h3>
+                <p>Dynamic QR encryption for millisecond authorization.</p>
+            </div>
+            <div class="feature-card glass tilt">
+                <i class="fas fa-bolt"></i>
+                <h3>Dynamic Pricing</h3>
+                <p>Real-time market adjustment ensuring fair value docking.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
